@@ -1,0 +1,97 @@
+body {
+    background-color: #2C2C2C;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100vh;
+}
+
+.heading {
+    margin: 2rem;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #F7374F;
+    background-color: #522546;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.dork {
+    display: flex;
+    justify-content: center;
+}
+
+#dork-input {
+    border: 3px solid #88304E;
+    border-radius: 4px;
+    padding: 10px;
+    width: 50vw;
+}
+
+#dork-input:focus {
+    border-color: #88304E;
+}
+
+#dork-button {
+    border-color: #F7374F;
+    background-color: #F7374F;
+    color: white;
+    border-radius: 4px;
+    padding: 10px;
+    margin-left: 10px;
+}
+
+#dork-button:hover {
+    box-shadow: 2px 2px 5px #F7374F;
+}
+
+#result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item{
+    border: 3px solid #88304E;
+    margin-top: 2rem;
+    background-color: #522546;
+    border-radius: 4px;
+    width: 50vw;
+}
+
+.item > #domain-name {
+    background-color: #88304E;
+    color: white;
+    border-radius: 4px;
+    margin: 5px;
+}
+
+.item > div {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px;
+    margin-top: 2rem;
+    padding: 6px;
+}
+
+.item > div > h3 > a {
+    color: white;
+    text-decoration: none;
+
+}
+
+#open {
+    border: none;
+    background-color: #88304E;
+    color: white;
+    border-radius: 4px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#open:hover {
+    box-shadow: 2px 2px 5px #88304E;
+}
