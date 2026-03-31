@@ -2,10 +2,31 @@ document.addEventListener("DOMContentLoaded", () => {
   function dork() {
     result = document.getElementById("result");
     result.innerHTML = "";
-
     dorkInpt = document.getElementById("dork-input").value;
+    searchEngine = document.getElementById("search-engine").value;
 
-    stringURL = "https://google.com/search?q=" + dorkInpt;
+    stringURL = "";
+    switch (searchEngine) {
+      case "google":
+        stringURL = "https://google.com/search?q=";
+        break;
+      case "bing":
+        stringURL = "https://www.bing.com/search?q=";
+        break;
+      case "duckduckgo":
+        stringURL = "https://duckduckgo.com/?q=";
+        break;
+      case "brave":
+        stringURL = "https://search.brave.com/search?q=";
+        break;
+      case "yandex":
+        stringURL = "https://yandex.com/search/?text=";
+        break;
+      case "baidu":
+        stringURL = "https://www.baidu.com/s?wd=";
+        break;
+    }
+    stringURL = stringURL + dorkInpt;
 
     const getRenderedSites = async () => {
       const response = await fetch("./sites.json");

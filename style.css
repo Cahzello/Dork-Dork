@@ -34,6 +34,14 @@ html {
     border-color: #88304E;
 }
 
+#search-engine {
+    border: 3px solid #88304E;
+    background-color: #F7374F;
+    color: white;
+    border-radius: 4px;
+    padding: 10px;
+}
+
 #dork-button {
     border-color: #F7374F;
     background-color: #F7374F;
