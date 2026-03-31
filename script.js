@@ -1,5 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   function dork() {
+    result = document.getElementById("result");
+    result.innerHTML = "";
+
     dorkInpt = document.getElementById("dork-input").value;
 
     stringURL = "https://google.com/search?q=" + dorkInpt;
@@ -37,15 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     h3 = document.createElement("h3");
     h3.appendChild(a);
 
-    button = document.createElement("button");
-    button.id = "open";
-    button.textContent = "Open in new tab";
-    button.addEventListener("click", () => {
-      window.open(finalURL, "_blank");
-    })
-
     div2.appendChild(h3);
-    div2.appendChild(button);
 
     div1.appendChild(h2);
     div1.appendChild(div2);

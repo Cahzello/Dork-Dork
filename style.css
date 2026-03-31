@@ -1,4 +1,4 @@
-body {
+html {
     background-color: #2C2C2C;
     font-family: 'Courier New', Courier, monospace;
     display: flex;
@@ -6,7 +6,6 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    height: 100vh;
 }
 
 .heading {
@@ -59,7 +58,7 @@ body {
     margin-top: 2rem;
     background-color: #522546;
     border-radius: 4px;
-    width: 50vw;
+    width: auto;
 }
 
 .item > #domain-name {
@@ -73,7 +72,7 @@ body {
     display: flex;
     justify-content: space-between;
     margin: 5px;
-    margin-top: 2rem;
+    margin-top: 1rem;
     padding: 6px;
 }
 
