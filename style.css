@@ -21,13 +21,16 @@ html {
 .dork {
     display: flex;
     justify-content: center;
+    align-items: center;
+    text-align: center;
+    
 }
 
 #dork-input {
     border: 3px solid #88304E;
     border-radius: 4px;
     padding: 10px;
-    width: 50vw;
+    width: 40vw;
 }
 
 #dork-input:focus {
@@ -40,6 +43,7 @@ html {
     color: white;
     border-radius: 4px;
     padding: 10px;
+    width: 24vw;
 }
 
 #dork-button {

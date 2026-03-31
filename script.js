@@ -1,8 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   function dork() {
+    dorkInpt = document.getElementById("dork-input").value;
+    if (dorkInpt === "") {
+      alert("Please enter a dork");
+      return;
+    }
+
     result = document.getElementById("result");
     result.innerHTML = "";
-    dorkInpt = document.getElementById("dork-input").value;
     searchEngine = document.getElementById("search-engine").value;
 
     stringURL = "";
