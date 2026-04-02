@@ -45,10 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
       })
     })
 
+    renderResultItem(dorkInpt, stringURL, "");
   }
 
   function renderResultItem(dorkInpt, stringURL, site) {
     finalURL = `${stringURL} site%3A${site}`;
+    if (site === "") finalURL = stringURL;
 
     div1 = document.createElement("div");
     div1.className = "item";
@@ -56,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     h2 = document.createElement("h2");
     h2.id = "domain-name";
     h2.textContent = dorkInpt + " - " + site;
+    if (site === "") h2.textContent = dorkInpt;
 
     div2 = document.createElement("div");
     a = document.createElement("a");
