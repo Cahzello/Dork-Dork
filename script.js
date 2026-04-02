@@ -88,4 +88,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  clearBtn = document.getElementById("clear-btn");
+  clearBtn.addEventListener("click", (e) => {
+    document.getElementById("dork-input").value = "";
+  });
+
 });

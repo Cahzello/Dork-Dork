@@ -19,11 +19,18 @@ html {
 }
 
 .dork {
+    /* display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center; */
+}
+
+.dork > div {
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    
+    margin: 1rem;
 }
 
 #dork-input {
@@ -46,6 +53,15 @@ html {
     width: 24vw;
 }
 
+.clear-btn {
+    border-color: #F7374F;
+    background-color: #F7374F;
+    color: white;
+    border-radius: 4px;
+    padding: 10px;
+    margin-left: 10px;
+}
+
 #dork-button {
     border-color: #F7374F;
     background-color: #F7374F;
@@ -65,22 +81,22 @@ html {
     align-items: center;
 }
 
-.item{
+.item {
     border: 3px solid #88304E;
     margin-top: 2rem;
     background-color: #522546;
     border-radius: 4px;
-    width: auto;
+    width: 95vw;
 }
 
-.item > #domain-name {
+.item>#domain-name {
     background-color: #88304E;
     color: white;
     border-radius: 4px;
     margin: 5px;
 }
 
-.item > div {
+.item>div {
     display: flex;
     justify-content: space-between;
     margin: 5px;
@@ -88,7 +104,7 @@ html {
     padding: 6px;
 }
 
-.item > div > h3 > a {
+.item>div>h3>a {
     color: white;
     text-decoration: none;
 
@@ -105,4 +121,27 @@ html {
 
 #open:hover {
     box-shadow: 2px 2px 5px #88304E;
+}
+
+@media (min-width: 768px) {
+    #search-engine {
+        width: 5rem;
+    }
+
+    .dork {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .dork > div {
+        margin: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    #dork-button {
+        width: 90vw;
+    }
 }
