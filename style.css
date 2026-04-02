@@ -19,18 +19,21 @@ html {
 }
 
 .dork {
-    /* display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center; */
+    display: inline-block;
 }
 
 .dork > div {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     text-align: center;
-    margin: 1rem;
+
+}
+
+.dork > div > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 #dork-input {
@@ -68,7 +71,7 @@ html {
     color: white;
     border-radius: 4px;
     padding: 10px;
-    margin-left: 10px;
+    margin-left: 4px;
 }
 
 #dork-button:hover {
@@ -86,7 +89,6 @@ html {
     margin-top: 2rem;
     background-color: #522546;
     border-radius: 4px;
-    width: 95vw;
 }
 
 .item>#domain-name {
@@ -143,5 +145,18 @@ html {
 @media (max-width: 768px) {
     #dork-button {
         width: 90vw;
+    }
+
+    .item {
+        width: 90vw;
+    }
+
+    .dork {
+        width: 90vw;
+    }
+
+    #dork-button {
+        margin-top: 1rem;
+        margin-left: 0;
     }
 }
