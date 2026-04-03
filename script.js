@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     getRenderedSites().then((sites) => {
       sites.forEach((site) => {
-        renderResultItem(dorkInpt, stringURL, "site");
+        renderResultItem(dorkInpt, stringURL, site);
       })
     })
 
