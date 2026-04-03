@@ -22,7 +22,7 @@ html {
     display: inline-block;
 }
 
-.dork > div {
+.dork>div {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -30,7 +30,7 @@ html {
 
 }
 
-.dork > div > div {
+.dork>div>div {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -79,12 +79,14 @@ html {
 }
 
 #result {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    width: 90vw;
 }
 
 .item {
+    display: inline-block;
     border: 3px solid #88304E;
     margin-top: 2rem;
     background-color: #522546;
@@ -96,19 +98,35 @@ html {
     color: white;
     border-radius: 4px;
     margin: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .item>div {
-    display: flex;
-    justify-content: space-between;
+    display: inline-block;
+    /* justify-content: space-between; */
     margin: 5px;
     margin-top: 1rem;
     padding: 6px;
+    max-width: 100%;
 }
 
 .item>div>h3>a {
+    display: inline-block;
     color: white;
     text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.item>div>h3 {
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    vertical-align: middle;
 
 }
 
@@ -125,7 +143,7 @@ html {
     box-shadow: 2px 2px 5px #88304E;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 450px) {
     #search-engine {
         width: 5rem;
     }
@@ -137,18 +155,18 @@ html {
         text-align: center;
     }
 
-    .dork > div {
+    .dork>div {
         margin: 0;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 450px) {
     #dork-button {
         width: 90vw;
     }
 
     .item {
-        width: 90vw;
+        max-width: 100%;
     }
 
     .dork {
@@ -158,5 +176,12 @@ html {
     #dork-button {
         margin-top: 1rem;
         margin-left: 0;
+    }
+
+    #result {
+        grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
+        gap: 10px;
+        justify-content: center;
+        margin: 0 auto;
     }
 }
