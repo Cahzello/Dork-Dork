@@ -2,6 +2,7 @@
     --primary-color: #F7374F;
     --secondary-color: #522546;
     --accent-color: #88304E;
+    --bg-color: #2C2C2C;
 }
 
 html {
@@ -97,6 +98,7 @@ html {
     margin-top: 2rem;
     background-color: #522546;
     border-radius: 4px;
+    width: 100%;
 }
 
 .item>#domain-name {
@@ -154,7 +156,7 @@ html {
     width: 90vw;
     text-align: left;
     background-color: var(--primary-color);
-    border: 3px solid var(--secondary-color);
+    border: 3px solid var(--primary-color);
     border-radius: 0.5rem;
 }
 
@@ -169,14 +171,19 @@ html {
 }
 
 .tab__content {
-  max-height: 0;
-  overflow: hidden;
-  transition: all 0.35s;
-  background-color: var(--accent-color);
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.01s;
+    background-color: var(--bg-color);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1em;
+    width: 100%;
 }
 
-.tab input:checked ~ .tab__content {
-  max-height: 10rem;
+.tab input:checked~.tab__content {
+    max-height: 100%;
 }
 
 .tab__label {
@@ -191,16 +198,16 @@ html {
 }
 
 .tab__label::after {
-  content: "\276F";
-  width: 1em;
-  height: 1em;
-  text-align: center;
-  transform: rotate(90deg);
-  transition: all 0.35s;
+    content: "\276F";
+    width: 1em;
+    height: 1em;
+    text-align: center;
+    transform: rotate(90deg);
+    transition: all 0.35s;
 }
 
-.tab input:checked + .tab__label::after {
-  transform: rotate(270deg);
+.tab input:checked+.tab__label::after {
+    transform: rotate(270deg);
 }
 
 @media (min-width: 450px) {
@@ -239,6 +246,13 @@ html {
     }
 
     #result {
+        grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
+        gap: 10px;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .tab__content {
         grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
         gap: 10px;
         justify-content: center;
