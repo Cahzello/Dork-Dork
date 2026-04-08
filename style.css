@@ -86,17 +86,17 @@ html {
 }
 
 #result {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: inline-block;
+    /* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1rem;
-    width: 90vw;
+    width: 90vw; */
 }
 
 .item {
     display: inline-block;
     border: 3px solid #88304E;
     margin-top: 2rem;
-    background-color: #522546;
+    background-color: var(--bg-color);
     border-radius: 4px;
     width: 100%;
 }
@@ -152,16 +152,15 @@ html {
 }
 
 .accordion {
-    margin-top: 2rem;
+    margin-top: 1rem;
     width: 90vw;
     text-align: left;
-    background-color: var(--primary-color);
-    border: 3px solid var(--primary-color);
     border-radius: 0.5rem;
 }
 
 .tab {
     position: relative;
+    margin-top: 2rem;
 }
 
 .tab input[type="checkbox"] {
@@ -174,12 +173,12 @@ html {
     max-height: 0;
     overflow: hidden;
     transition: all 0.01s;
-    background-color: var(--bg-color);
-
+    background-color: var(--secondary-color);
+    padding: 1em;
+    
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 1em;
-    width: 100%;
 }
 
 .tab input:checked~.tab__content {
@@ -191,8 +190,10 @@ html {
     padding: 1em;
     margin: 0;
     color: white;
+    background-color: var(--primary-color);
     font-size: 1.25rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
     cursor: pointer;
     justify-content: space-between;
 }
@@ -245,12 +246,12 @@ html {
         margin-left: 0;
     }
 
-    #result {
+    /* #result {
         grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
         gap: 10px;
         justify-content: center;
         margin: 0 auto;
-    }
+    } */
 
     .tab__content {
         grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));

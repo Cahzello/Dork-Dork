@@ -1,24 +1,84 @@
 {
     "sites": [
-        "e-hentai.org",
-        "kemono.cr",
-        "coomer.st",
-        "erome.com",
-        "4play.to",
-        "misskon.com",
-        "xasiat.com",
-        "all4jp.com",
-        "bestgirlsexy.com",
-        "xidol.net",
-        "goddes247.com",
-        "mypikpak.com",
-        "simpcity.cr",
-        "nhentai.net",
-        "hitomi.la",
-        "drive.google.com",
-        "1024terabox.com",
-        "droplink.co",
-        "gofile.io",
-        "missav.ws"
+        {
+            "domain": "e-hentai.org",
+            "category": "doujinshi"
+        },
+        {
+            "domain": "kemono.cr",
+            "category": "cosplay"
+        },
+        {
+            "domain": "coomer.st",
+            "category": "cosplay"
+        },
+        {
+            "domain": "erome.com",
+            "category": "cosplay"
+        },
+        {
+            "domain": "4play.to",
+            "category": "cosplay"
+        },
+        {
+            "domain": "misskon.com",
+            "category": "cosplay"
+        },
+        {
+            "domain": "xasiat.com",
+            "category": "jpn"
+        },
+        {
+            "domain": "all4jp.com",
+            "category": "jpn"
+        },
+        {
+            "domain": "bestgirlsexy.com",
+            "category": "jpn"
+        },
+        {
+            "domain": "xidol.net",
+            "category": "jpn"
+        },
+        {
+            "domain": "goddes247.com",
+            "category": "jpn"
+        },
+        {
+            "domain": "mypikpak.com",
+            "category": "cosplay"
+        },
+        {
+            "domain": "simpcity.cr",
+            "category": "cosplay"
+        },
+        {
+            "domain": "nhentai.net",
+            "category": "doujinshi"
+        },
+        {
+            "domain": "hitomi.la",
+            "category": "doujinshi"
+        },
+        {
+            "domain": "drive.google.com",
+            "category": "cloud-storage"
+        },
+        {
+            "domain": "1024terabox.com",
+            "category": "cloud-storage"
+        },
+        {
+            "domain": "droplink.co",
+            "category": "cloud-storage"
+        },
+        {
+            "domain": "gofile.io",
+            "category": "cloud-storage"
+        },
+        {
+            "domain": "missav.ws",
+            "category": "jpn"
+        }
     ]
 }

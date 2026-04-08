@@ -1,16 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
   function dork() {
-    dorkInpt = document.getElementById("dork-input").value;
+    let dorkInpt = document.getElementById("dork-input").value;
     if (dorkInpt === "") {
       alert("Please enter a dork");
       return;
     }
 
-    result = document.getElementById("result");
+    let result = document.getElementById("result");
     result.innerHTML = "";
     searchEngine = document.getElementById("search-engine").value;
 
-    stringURL = "";
+    letstringURL = "";
     switch (searchEngine) {
       case "google":
         stringURL = "https://google.com/search?q=";
@@ -41,7 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     getRenderedSites().then((sites) => {
       sites.forEach((site) => {
-        // renderResultItem(dorkInpt, stringURL, site);
+
+        let item = renderResultItem(dorkInpt, stringURL, site.domain);
+        renderAccordion(site.category, item)
       })
     })
 
@@ -49,15 +51,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderResultItem(dorkInpt, stringURL, site) {
-    finalURL = `${stringURL} site%3A${site}`;
+    let finalURL = `${stringURL} site%3A${site}`;
     if (site === "") finalURL = stringURL;
 
     div1 = document.createElement("div");
     div1.className = "item";
-    
+
     h2 = document.createElement("h2");
     h2.id = "domain-name";
-    h2.textContent = dorkInpt + " - " + site;
+    h2.textContent = site;
     if (site === "") h2.textContent = dorkInpt;
 
     div2 = document.createElement("div");
@@ -73,25 +75,63 @@ document.addEventListener("DOMContentLoaded", () => {
 
     div1.appendChild(h2);
     div1.appendChild(div2);
-    
-    result = document.getElementById("result");
-    result.appendChild(div1);
+
+    return div1
+  }
+
+  let checkboxIdNum = 1;
+  function renderAccordion(category, item) {
+    let accordion = document.getElementById(category);
+    if (accordion) {
+      accordion.appendChild(item);
+      return;
+    }
+
+    const accordionDiv = document.createElement('div');
+    accordionDiv.className = 'accordion';
+
+    const tabDiv = document.createElement('div');
+    tabDiv.className = 'tab';
+
+    const inputCheckbox = document.createElement('input');
+    inputCheckbox.type = 'checkbox';
+    inputCheckbox.name = 'accordion-1';
+    inputCheckbox.id = `cb${checkboxIdNum}`;
+
+    const label = document.createElement('label');
+    label.htmlFor = `cb${checkboxIdNum}`;
+    label.className = 'tab__label';
+    label.textContent = category.toUpperCase();
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'tab__content';
+    contentDiv.id = category
+    contentDiv.appendChild(item);
+
+    tabDiv.appendChild(inputCheckbox);
+    tabDiv.appendChild(label);
+    tabDiv.appendChild(contentDiv);
+    accordionDiv.appendChild(tabDiv);
+
+    resultDiv = document.getElementById("result");
+    resultDiv.appendChild(accordionDiv);
+    checkboxIdNum++;
 
   }
 
-  dorkBtn = document.getElementById("dork-button");
+  let dorkBtn = document.getElementById("dork-button");
   dorkBtn.addEventListener("click", (e) => {
     dork();
   });
 
-  dorkInpt = document.getElementById("dork-input");
+  let dorkInpt = document.getElementById("dork-input");
   dorkInpt.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       dork();
     }
   });
 
-  clearBtn = document.getElementById("clear-btn");
+  let clearBtn = document.getElementById("clear-btn");
   clearBtn.addEventListener("click", (e) => {
     document.getElementById("dork-input").value = "";
   });
