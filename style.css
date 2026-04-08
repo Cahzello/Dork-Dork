@@ -87,9 +87,6 @@ html {
 
 #result {
     display: inline-block;
-    /* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1rem;
-    width: 90vw; */
 }
 
 .item {
@@ -112,7 +109,6 @@ html {
 
 .item>div {
     display: inline-block;
-    /* justify-content: space-between; */
     margin: 5px;
     margin-top: 1rem;
     padding: 6px;
@@ -245,13 +241,6 @@ html {
         margin-top: 1rem;
         margin-left: 0;
     }
-
-    /* #result {
-        grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
-        gap: 10px;
-        justify-content: center;
-        margin: 0 auto;
-    } */
 
     .tab__content {
         grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
