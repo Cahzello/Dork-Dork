@@ -21,7 +21,3 @@ Open the `index.html` file in your web browser of choice.
 * Add more websites to the search results
 * Improve the user interface
 * Add more features to the search results (e.g. filtering, sorting)
-
-## license
-
-This project is licensed under the MIT License - see the LICENSE.md file for details.
