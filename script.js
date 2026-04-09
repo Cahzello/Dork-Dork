@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     result.innerHTML = "";
     searchEngine = document.getElementById("search-engine").value;
 
-    letstringURL = "";
+    let stringURL = "";
     switch (searchEngine) {
       case "google":
         stringURL = "https://google.com/search?q=";
@@ -31,13 +31,15 @@ document.addEventListener("DOMContentLoaded", () => {
         stringURL = "https://www.baidu.com/s?wd=";
         break;
     }
-    stringURL = stringURL + dorkInpt;
+    stringURL = stringURL + `intext:${dorkInpt}`;
 
     const getRenderedSites = async () => {
       const response = await fetch("./sites.json");
       const data = await response.json();
       return Promise.all(data.sites);
     }
+
+    result.appendChild(renderResultItem(dorkInpt, stringURL, ""));
 
     getRenderedSites().then((sites) => {
       sites.forEach((site) => {
@@ -46,8 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
         renderAccordion(site.category, item)
       })
     })
-
-    renderResultItem(dorkInpt, stringURL, "");
   }
 
   function renderResultItem(dorkInpt, stringURL, site) {
