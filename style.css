@@ -230,8 +230,13 @@ html {
         width: 90vw;
     }
 
-    .item {
-        max-width: 100%;
+    #result {
+        text-align: center;
+    }
+
+    #result > :nth-child(1) {
+        max-width: 90vw;
+        width: 90vw;
     }
 
     .dork {
