@@ -73,6 +73,10 @@
             "category": "cloud-storage"
         },
         {
+            "domain": "mediafire.com",
+            "category": "cloud-storage"
+        },
+        {
             "domain": "1024terabox.com",
             "category": "cloud-storage"
         },
