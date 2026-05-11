@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         stringURL = "https://www.baidu.com/s?wd=";
         break;
     }
-    stringURL = stringURL + `intext:${dorkInpt}`;
+    stringURL = stringURL + `${dorkInpt}`;
 
     const getRenderedSites = async () => {
       const response = await fetch("./sites.json");
