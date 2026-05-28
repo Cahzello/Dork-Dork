@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  function dork() {
+  async function dork() {
     let dorkInpt = document.getElementById("dork-input").value;
     if (dorkInpt === "") {
       alert("Please enter a dork");
@@ -33,26 +33,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     stringURL = stringURL + `${dorkInpt}`;
 
-    const getRenderedSites = async () => {
-      const response = await fetch("./sites.json");
-      const data = await response.json();
-      return Promise.all(data.sites);
-    }
+    const [sitesResponse, banlistResponse] = await Promise.all([
+      fetch("./sites.json"),
+      fetch("./banlist.json")
+    ]);
 
-    result.appendChild(renderResultItem(dorkInpt, stringURL, ""));
+    const sitesData = await sitesResponse.json();
+    const banlistData = await banlistResponse.json();
 
-    getRenderedSites().then((sites) => {
-      sites.forEach((site) => {
+    let banSuffix = "";
+    banlistData.sites.forEach(site => {
+      banSuffix += ` -site:${site}`;
+    });
+    
+    let htmlStructure = await renderResultItem(dorkInpt, stringURL, "", banSuffix)
+    result.appendChild(htmlStructure);
 
-        let item = renderResultItem(dorkInpt, stringURL, site.domain);
-        renderAccordion(site.category, item)
-      })
-    })
+    sitesData.sites.forEach(async site => {
+      let item = await renderResultItem(dorkInpt, stringURL, site.domain, "");
+      renderAccordion(site.category, item);
+    });
   }
 
-  function renderResultItem(dorkInpt, stringURL, site) {
+  async function renderResultItem(dorkInpt, stringURL, site, banlist) {
     let finalURL = `${stringURL} site%3A${site}`;
-    if (site === "") finalURL = stringURL;
+    if (site === "") finalURL = ` ${stringURL} ${banlist}`;
+
+    const response = await fetch("./banlist.json");
+    const data = await response.json();
+    const bannedSites = data.sites;
 
     div1 = document.createElement("div");
     div1.className = "item";

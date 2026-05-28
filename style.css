@@ -96,7 +96,7 @@ html {
     margin-top: 2rem;
     background-color: var(--bg-color);
     border-radius: 4px;
-    width: 100%;
+    width: 90vw;
 }
 
 .item>#domain-name {
@@ -114,6 +114,8 @@ html {
     margin-top: 1rem;
     padding: 6px;
     max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .item>div>h3>a {
