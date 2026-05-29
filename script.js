@@ -59,12 +59,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let finalURL = `${stringURL} site%3A${site}`;
     if (site === "") finalURL = ` ${stringURL} ${banlist}`;
 
-    const response = await fetch("./banlist.json");
-    const data = await response.json();
-    const bannedSites = data.sites;
-
     div1 = document.createElement("div");
     div1.className = "item";
+    if (site === "") div1.style.width = "90vw";
 
     h2 = document.createElement("h2");
     h2.id = "domain-name";
