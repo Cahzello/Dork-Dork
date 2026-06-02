@@ -1,41 +1,74 @@
-document.addEventListener("DOMContentLoaded", () => {
-  async function dork() {
-    let dorkInpt = document.getElementById("dork-input").value;
-    if (dorkInpt === "") {
-      alert("Please enter a dork");
-      return;
-    }
+const SHEETAPIURL = "https://script.google.com/macros/s/AKfycbw87xnqACC2ehufWNjPynVCSvjaHgPTBbnAULpaNxDKGRwi-RzD9UlzKzp1WYLu6rSB/exec"
 
-    let result = document.getElementById("result");
-    result.innerHTML = "";
-    searchEngine = document.getElementById("search-engine").value;
+let dorkBtn = document.getElementById("dork-button");
+dorkBtn.addEventListener("click", (e) => {
+  dork();
+});
 
-    let stringURL = "";
-    switch (searchEngine) {
-      case "google":
-        stringURL = "https://google.com/search?q=";
-        break;
-      case "bing":
-        stringURL = "https://www.bing.com/search?q=";
-        break;
-      case "duckduckgo":
-        stringURL = "https://duckduckgo.com/?q=";
-        break;
-      case "brave":
-        stringURL = "https://search.brave.com/search?q=";
-        break;
-      case "yandex":
-        stringURL = "https://yandex.com/search/?text=";
-        break;
-      case "baidu":
-        stringURL = "https://www.baidu.com/s?wd=";
-        break;
-    }
-    stringURL = stringURL + `${dorkInpt}`;
+let dorkInpt = document.getElementById("dork-input");
+dorkInpt.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    dork();
+  }
+});
 
+let clearBtn = document.getElementById("clear-btn");
+clearBtn.addEventListener("click", (e) => {
+  document.getElementById("dork-input").value = "";
+});
+
+
+
+function disableLoading() {
+  let loader = document.getElementById('loader');
+  loader.style.display = "none";
+}
+
+async function dork() {
+  let dorkInptValue = document.getElementById("dork-input").value;
+  if (dorkInptValue === "") {
+    alert("Please enter a dork");
+    return;
+  }
+
+  let result = document.getElementById("result");
+  result.innerHTML = "";
+
+  //loading logic
+  const loadingDiv = document.createElement('div');
+  loadingDiv.className = 'loader';
+  loadingDiv.id = 'loader';
+  result.appendChild(loadingDiv);
+
+  searchEngine = document.getElementById("search-engine").value;
+
+  let stringURL = "";
+  switch (searchEngine) {
+    case "google":
+      stringURL = "https://google.com/search?q=";
+      break;
+    case "bing":
+      stringURL = "https://www.bing.com/search?q=";
+      break;
+    case "duckduckgo":
+      stringURL = "https://duckduckgo.com/?q=";
+      break;
+    case "brave":
+      stringURL = "https://search.brave.com/search?q=";
+      break;
+    case "yandex":
+      stringURL = "https://yandex.com/search/?text=";
+      break;
+    case "baidu":
+      stringURL = "https://www.baidu.com/s?wd=";
+      break;
+  }
+  stringURL = stringURL + `${dorkInptValue}`;
+
+  try {
     const [sitesResponse, banlistResponse] = await Promise.all([
       fetch("./sites.json"),
-      fetch("./banlist.json")
+      fetch(SHEETAPIURL)
     ]);
 
     const sitesData = await sitesResponse.json();
@@ -45,101 +78,87 @@ document.addEventListener("DOMContentLoaded", () => {
     banlistData.sites.forEach(site => {
       banSuffix += ` -site:${site}`;
     });
-    
-    let htmlStructure = await renderResultItem(dorkInpt, stringURL, "", banSuffix)
+
+    let htmlStructure = await renderResultItem(dorkInptValue, stringURL, "", banSuffix)
     result.appendChild(htmlStructure);
 
-    sitesData.sites.forEach(async site => {
-      let item = await renderResultItem(dorkInpt, stringURL, site.domain, "");
+    for (const site of sitesData.sites) {
+      let item = await renderResultItem(dorkInptValue, stringURL, site.domain, "");
       renderAccordion(site.category, item);
-    });
-  }
-
-  async function renderResultItem(dorkInpt, stringURL, site, banlist) {
-    let finalURL = `${stringURL} site%3A${site}`;
-    if (site === "") finalURL = ` ${stringURL} ${banlist}`;
-
-    div1 = document.createElement("div");
-    div1.className = "item";
-    if (site === "") div1.style.width = "90vw";
-
-    h2 = document.createElement("h2");
-    h2.id = "domain-name";
-    h2.textContent = site;
-    if (site === "") h2.textContent = dorkInpt;
-
-    div2 = document.createElement("div");
-    a = document.createElement("a");
-    a.href = finalURL;
-    a.textContent = finalURL;
-    a.target = "_blank";
-
-    h3 = document.createElement("h3");
-    h3.appendChild(a);
-
-    div2.appendChild(h3);
-
-    div1.appendChild(h2);
-    div1.appendChild(div2);
-
-    return div1
-  }
-
-  let checkboxIdNum = 1;
-  function renderAccordion(category, item) {
-    let accordion = document.getElementById(category);
-    if (accordion) {
-      accordion.appendChild(item);
-      return;
     }
+  } catch (error) {
+    console.error("Error fetching data:", error);
+  } finally {
+    disableLoading();
+  }
+}
 
-    const accordionDiv = document.createElement('div');
-    accordionDiv.className = 'accordion';
+async function renderResultItem(dorkInpt, stringURL, site, banlist) {
+  let finalURL = `${stringURL} site%3A${site}`;
+  if (site === "") finalURL = ` ${stringURL} ${banlist}`;
 
-    const tabDiv = document.createElement('div');
-    tabDiv.className = 'tab';
+  div1 = document.createElement("div");
+  div1.className = "item";
+  if (site === "") div1.style.width = "90vw";
 
-    const inputCheckbox = document.createElement('input');
-    inputCheckbox.type = 'checkbox';
-    inputCheckbox.name = 'accordion-1';
-    inputCheckbox.id = `cb${checkboxIdNum}`;
+  h2 = document.createElement("h2");
+  h2.id = "domain-name";
+  h2.textContent = site;
+  if (site === "") h2.textContent = dorkInpt;
 
-    const label = document.createElement('label');
-    label.htmlFor = `cb${checkboxIdNum}`;
-    label.className = 'tab__label';
-    label.textContent = category.toUpperCase();
+  div2 = document.createElement("div");
+  a = document.createElement("a");
+  a.href = finalURL;
+  a.textContent = finalURL;
+  a.target = "_blank";
 
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'tab__content';
-    contentDiv.id = category
-    contentDiv.appendChild(item);
+  h3 = document.createElement("h3");
+  h3.appendChild(a);
 
-    tabDiv.appendChild(inputCheckbox);
-    tabDiv.appendChild(label);
-    tabDiv.appendChild(contentDiv);
-    accordionDiv.appendChild(tabDiv);
+  div2.appendChild(h3);
 
-    resultDiv = document.getElementById("result");
-    resultDiv.appendChild(accordionDiv);
-    checkboxIdNum++;
+  div1.appendChild(h2);
+  div1.appendChild(div2);
 
+  return div1
+}
+
+let checkboxIdNum = 1;
+function renderAccordion(category, item) {
+  let accordion = document.getElementById(category);
+  if (accordion) {
+    accordion.appendChild(item);
+    return;
   }
 
-  let dorkBtn = document.getElementById("dork-button");
-  dorkBtn.addEventListener("click", (e) => {
-    dork();
-  });
+  const accordionDiv = document.createElement('div');
+  accordionDiv.className = 'accordion';
 
-  let dorkInpt = document.getElementById("dork-input");
-  dorkInpt.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      dork();
-    }
-  });
+  const tabDiv = document.createElement('div');
+  tabDiv.className = 'tab';
 
-  let clearBtn = document.getElementById("clear-btn");
-  clearBtn.addEventListener("click", (e) => {
-    document.getElementById("dork-input").value = "";
-  });
+  const inputCheckbox = document.createElement('input');
+  inputCheckbox.type = 'checkbox';
+  inputCheckbox.name = 'accordion-1';
+  inputCheckbox.id = `cb${checkboxIdNum}`;
 
-});
+  const label = document.createElement('label');
+  label.htmlFor = `cb${checkboxIdNum}`;
+  label.className = 'tab__label';
+  label.textContent = category.toUpperCase();
+
+  const contentDiv = document.createElement('div');
+  contentDiv.className = 'tab__content';
+  contentDiv.id = category
+  contentDiv.appendChild(item);
+
+  tabDiv.appendChild(inputCheckbox);
+  tabDiv.appendChild(label);
+  tabDiv.appendChild(contentDiv);
+  accordionDiv.appendChild(tabDiv);
+
+  resultDiv = document.getElementById("result");
+  resultDiv.appendChild(accordionDiv);
+  checkboxIdNum++;
+
+}
