@@ -274,6 +274,12 @@ html {
         margin-left: 0;
     }
 
+    .loader {
+        width: 40px !important;
+        height: 40px !important;
+        /* max-width: 0 !important; */
+    }
+
     .tab__content {
         grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
         gap: 10px;

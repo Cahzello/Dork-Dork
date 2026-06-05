@@ -1,5 +1,3 @@
-const SHEETAPIURL = "https://script.google.com/macros/s/AKfycbw87xnqACC2ehufWNjPynVCSvjaHgPTBbnAULpaNxDKGRwi-RzD9UlzKzp1WYLu6rSB/exec"
-
 let dorkBtn = document.getElementById("dork-button");
 dorkBtn.addEventListener("click", (e) => {
   dork();
@@ -20,8 +18,12 @@ clearBtn.addEventListener("click", (e) => {
 
 
 function disableLoading() {
-  let loader = document.getElementById('loader');
+  let loader = document.getElementById('loading-wrapper');
   loader.style.display = "none";
+}
+
+function sleep(time) {
+  return new Promise((resolve) => setTimeout(resolve, time));
 }
 
 async function dork() {
@@ -38,7 +40,20 @@ async function dork() {
   const loadingDiv = document.createElement('div');
   loadingDiv.className = 'loader';
   loadingDiv.id = 'loader';
-  result.appendChild(loadingDiv);
+
+  const wrapperDiv = document.createElement('div');
+  wrapperDiv.style.height = '80vh';
+  wrapperDiv.id = "loading-wrapper";
+  wrapperDiv.style.display = "flex";
+  wrapperDiv.style.justifyContent = "center";
+  wrapperDiv.style.textAlign = "center";
+  wrapperDiv.appendChild(loadingDiv);
+
+  // result.appendChild(whiteDiv);
+  result.appendChild(wrapperDiv);
+
+  // for debug loading animation
+  // await sleep(3400)
 
   searchEngine = document.getElementById("search-engine").value;
 
@@ -68,7 +83,7 @@ async function dork() {
   try {
     const [sitesResponse, banlistResponse] = await Promise.all([
       fetch("./sites.json"),
-      fetch(SHEETAPIURL)
+      fetch("./banlist.json"),
     ]);
 
     const sitesData = await sitesResponse.json();
