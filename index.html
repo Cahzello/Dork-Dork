@@ -34,42 +34,48 @@
             <button id="clear-btn" class="clear-btn">Clear</button>
           </div>
 
-          <div class="options">
-            <label class="option">
-              <input type="checkbox" id="exact-match" />
-              Exact match
-            </label>
+          <button id="dork-button">Dork</button>
+        </div>
 
-            <div class="operators">
-              <button type="button" class="op-btn" data-op="intitle">intitle:</button>
-              <button type="button" class="op-btn" data-op="inurl">inurl:</button>
-              <button type="button" class="op-btn" data-op="intext">intext:</button>
-              <button type="button" class="op-btn" data-op="filetype">filetype:</button>
-            </div>
+        <div class="options">
+          <label class="option">
+            <input type="checkbox" id="exact-match" />
+            Exact match
+          </label>
 
-            <select id="language-select">
-              <option value="">Global</option>
-              <option value="en">English</option>
-              <option value="ja">Japanese</option>
-              <option value="ko">Korean</option>
-              <option value="zh">Chinese</option>
-              <option value="id">Indonesian</option>
-              <option value="fr">French</option>
-              <option value="de">German</option>
-              <option value="es">Spanish</option>
-            </select>
-
-            <select id="date-select">
-              <option value="">Anytime</option>
-              <option value="h">Past hour</option>
-              <option value="d">Past 24 hours</option>
-              <option value="w">Past week</option>
-              <option value="m">Past month</option>
-              <option value="y">Past year</option>
-            </select>
+          <div class="operators">
+            <button type="button" class="op-btn" data-op="intitle">
+              intitle:
+            </button>
+            <button type="button" class="op-btn" data-op="inurl">inurl:</button>
+            <button type="button" class="op-btn" data-op="intext">
+              intext:
+            </button>
+            <button type="button" class="op-btn" data-op="filetype">
+              filetype:
+            </button>
           </div>
 
-          <button id="dork-button">Dork</button>
+          <select id="language-select">
+            <option value="">Global</option>
+            <option value="en">English</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="zh">Chinese</option>
+            <option value="id">Indonesian</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="es">Spanish</option>
+          </select>
+
+          <select id="date-select">
+            <option value="">Anytime</option>
+            <option value="h">Past hour</option>
+            <option value="d">Past 24 hours</option>
+            <option value="w">Past week</option>
+            <option value="m">Past month</option>
+            <option value="y">Past year</option>
+          </select>
         </div>
 
         <div id="result">
