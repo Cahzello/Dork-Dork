@@ -93,6 +93,8 @@ html {
     align-items: center;
     gap: 0.75rem;
     margin-top: 1rem;
+    border-color: red;
+    border: 2px solid;
 }
 
 .option {
@@ -308,7 +310,6 @@ html {
     }
 
     .options {
-        width: 90vw;
         gap: 0.5rem;
     }
 
